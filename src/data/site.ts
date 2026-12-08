@@ -11,9 +11,9 @@ export const siteConfig = {
   ],
   footerNavigation: [
     { label: 'HOME', href: '#home' },
-    { label: 'ABOUT', href: '#about' },
-    { label: 'SERVICES', href: '#services' },
-    { label: 'ARTICLES', href: '#articles' },
+    { label: 'ABOUT', href: '/about' },
+    { label: 'SERVICES', href: '/services' },
+    { label: 'BLOGS', href: '/blogs' },
     { label: 'PRICING', href: '#pricing' },
     { label: 'PROCESS', href: null },
   ],

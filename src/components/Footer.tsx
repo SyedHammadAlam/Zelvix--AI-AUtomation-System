@@ -5,14 +5,20 @@ function ConfiguredLink({ href, children, className = '' }: { href: string | nul
   return href ? <a className={className} href={href}>{children}</a> : <span className={className}>{children}</span>
 }
 
-export function Footer() {
+export function Footer({ currentPath = window.location.pathname }: { currentPath?: string } = {}) {
+  const footerHref = (label: string, href: string | null) => {
+    if (label === 'HOME') return currentPath === '/' ? '#home' : '/'
+    if (href?.startsWith('/')) return href
+    return href ? (currentPath === '/' ? href : `/${href}`) : null
+  }
+
   return (
     <footer className="site-footer architectural-grid">
       <div className="container footer-inner">
         <div className="footer-brand">
-          <a className="footer-logo" href="#home" aria-label="Zelvix home">ZELVIX<span>+</span></a>
+          <a className="footer-logo" href={currentPath === '/' ? '#home' : '/'} aria-label="Zelvix home">ZELVIX<span>+</span></a>
           <p>We build AI-powered automation systems that eliminate manual work and help businesses scale without adding headcount.</p>
-          <a className="footer-collaborate" href={siteConfig.contactDestination}>
+          <a className="footer-collaborate" href={currentPath === '/' ? siteConfig.contactDestination : `/${siteConfig.contactDestination}`}>
             <span className="footer-collaborate-arrow" aria-hidden="true">↗</span>
             <b>LET'S COLLABORATE</b>
           </a>
@@ -22,7 +28,7 @@ export function Footer() {
           <h2>NAVIGATION</h2>
           <ul>
             {siteConfig.footerNavigation.map(({ label, href }) => (
-              <li key={label}><ConfiguredLink href={href}>{label}</ConfiguredLink></li>
+              <li key={label}><ConfiguredLink href={footerHref(label, href)}>{label}</ConfiguredLink></li>
             ))}
           </ul>
         </nav>
